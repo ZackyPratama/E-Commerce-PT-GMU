@@ -1,59 +1,328 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# PA E-Commerce
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Platform e-commerce B2B dan B2C untuk PT GMU KARYA TECH. Project menjual produk alat listrik, kabel, panel, dan kebutuhan kelistrikan melalui storefront customer, panel operasional admin, serta panel laporan owner.
 
-## About Laravel
+## Fitur
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### Storefront
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Homepage modular dengan hero banner, kategori, promo, produk terbaru, dan semua produk.
+- Katalog produk dengan pencarian nama, deskripsi, dan SKU.
+- Filter kategori, brand, rentang harga, dan produk featured.
+- Sorting berdasarkan produk terbaru, harga, nama, dan popularitas.
+- Detail produk dengan variant, harga B2C/B2B, gambar, dan informasi stok.
+- Cart berbasis session.
+- Pagination produk.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Customer dan B2C
 
-## Learning Laravel
+- Registrasi, login, reset password, dan autentikasi customer melalui Laravel Fortify.
+- Customer dashboard.
+- Profil dan delivery address.
+- Checkout dengan validasi alamat dan stok.
+- Coupon discount.
+- Pembayaran Midtrans.
+- Riwayat order, detail order, dan invoice PDF.
+- Email konfirmasi order.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### B2B
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- Satu akun untuk satu perusahaan.
+- Registrasi perusahaan dengan approval admin.
+- Status customer B2B: pending, approved, atau rejected.
+- Harga wholesale untuk customer B2B yang approved.
+- Request for Quotation (RFQ).
+- Admin dapat meninjau, memberi quotation, menerima, atau menolak RFQ.
+- Customer dapat menerima atau menolak quotation.
+- RFQ yang diterima dibuat menjadi order.
+- Pembayaran Corporate Virtual Account melalui Midtrans.
+- RFQ kedaluwarsa otomatis melalui scheduler.
 
-## Laravel Sponsors
+### Operasional
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+- Filament admin panel di `/admin`.
+- Filament owner panel di `/owner`.
+- CRUD produk, variant, gambar, kategori, brand, customer, coupon, order, review, dan RFQ.
+- Statistik order, revenue, customer, dan RFQ.
+- Role dan permission melalui Filament Shield.
+- Queue database untuk email dan job asynchronous.
 
-### Premium Partners
+## Tech Stack
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+| Area | Teknologi |
+|---|---|
+| Backend | PHP 8.2+, Laravel 12 |
+| Frontend | Blade, Livewire 4, Tailwind CSS 4 |
+| Build tool | Vite 7 |
+| Admin panel | Filament 5 |
+| Authentication | Laravel Fortify |
+| Authorization | Filament Shield / Spatie Permission |
+| Database | MySQL atau SQLite |
+| Payment | Midtrans PHP SDK |
+| PDF | Dompdf |
+| Reporting | Laravel Trend |
+| Queue | Database queue |
 
-## Contributing
+Versi dependency lengkap tersedia di `composer.json`, `composer.lock`, `package.json`, dan `package-lock.json`.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Requirement
 
-## Code of Conduct
+- PHP `8.2` atau lebih baru
+- Composer
+- Node.js `18` atau lebih baru
+- NPM
+- MySQL atau SQLite
+- Credential Midtrans Sandbox untuk menguji pembayaran
+- SMTP credential jika ingin menguji pengiriman email melalui provider eksternal
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Instalasi
 
-## Security Vulnerabilities
+### 1. Clone repository
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+git clone <repository-url>
+cd Pa-Ecommerce
+```
+
+Ganti `<repository-url>` dengan URL repository sebenarnya.
+
+### 2. Install dependency
+
+```bash
+composer install
+npm install
+```
+
+### 3. Buat file environment
+
+Windows Command Prompt:
+
+```bat
+copy .env.example .env
+php artisan key:generate
+```
+
+PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+php artisan key:generate
+```
+
+### 4. Konfigurasi database
+
+`.env.example` memakai SQLite:
+
+```env
+DB_CONNECTION=sqlite
+```
+
+Buat file database jika belum tersedia:
+
+```bat
+type nul > database\database.sqlite
+```
+
+Untuk MySQL, gunakan konfigurasi seperti berikut:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=pa_ecommerce
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Sesuaikan nilai dengan database lokal.
+
+### 5. Konfigurasi Midtrans
+
+Isi credential sandbox di `.env`:
+
+```env
+MIDTRANS_SERVER_KEY=
+MIDTRANS_CLIENT_KEY=
+MIDTRANS_IS_PRODUCTION=false
+MIDTRANS_IS_SANITIZED=true
+MIDTRANS_IS_3DS=true
+```
+
+Jangan commit credential atau file `.env`.
+
+### 6. Migrasi dan seed data
+
+```bash
+php artisan migrate
+php artisan db:seed
+```
+
+Seeder membuat data development seperti user, role, kategori, brand, produk, customer, coupon, address, dan setting.
+
+### 7. Build asset
+
+```bash
+npm run build
+```
+
+## Menjalankan Project
+
+### Development mode
+
+```bash
+composer run dev
+```
+
+Command ini menjalankan secara bersamaan:
+
+- Laravel development server
+- Database queue listener
+- Laravel Pail log viewer
+- Vite development server
+
+Aplikasi tersedia di URL yang ditampilkan oleh `php artisan serve`, biasanya:
+
+```text
+http://127.0.0.1:8000
+```
+
+### Menjalankan service satu per satu
+
+```bash
+php artisan serve
+php artisan queue:listen --tries=1 --timeout=0
+npm run dev
+```
+
+Untuk email dan job queued, queue worker harus tetap berjalan.
+
+## URL Penting
+
+| URL | Fungsi |
+|---|---|
+| `/` | Homepage |
+| `/products` | Katalog produk |
+| `/cart` | Cart |
+| `/checkout` | Checkout customer |
+| `/my-account` | Dashboard customer |
+| `/my-account/orders` | Order customer |
+| `/my-account/rfqs` | RFQ customer |
+| `/admin` | Panel admin |
+| `/owner` | Panel owner |
+| `/webhook/midtrans` | Webhook payment Midtrans |
+
+## Flow Pembayaran
+
+```text
+Cart
+  → Checkout
+  → Order dibuat
+  → Midtrans Snap
+  → Pembayaran customer
+  → POST /webhook/midtrans
+  → Payment status order diperbarui
+```
+
+Webhook Midtrans memvalidasi signature sebelum memproses status pembayaran. Browser return page bukan sumber kebenaran akhir; status webhook menjadi acuan server.
+
+## Flow B2B RFQ
+
+```text
+Customer B2B approved
+  → Submit RFQ dari cart
+  → Admin review
+  → Admin memberi quotation
+  → Customer accept/reject
+  → Accept membuat order
+  → Corporate VA Midtrans
+```
+
+Status RFQ:
+
+```text
+draft → submitted → under_review → quoted → accepted / rejected / expired
+```
+
+RFQ expiry dijadwalkan harian. Untuk menjalankan manual:
+
+```bash
+php artisan rfq:expire
+```
+
+## Testing
+
+Jalankan test suite:
+
+```bash
+composer run test
+```
+
+Atau:
+
+```bash
+php artisan test
+```
+
+Catatan: saat dokumentasi ini dibuat, worktree memiliki perubahan test lokal:
+
+- `tests/Feature/HomepageTest.php` terhapus
+- `tests/Feature/blackboxtest.php` belum terlacak git
+
+Review perubahan tersebut sebelum menjalankan atau commit test suite.
+
+## Struktur Project
+
+```text
+app/
+├── Console/Commands/       Command seperti rfq:expire
+├── Filament/                Resource, page, dan widget admin/owner
+├── Http/Controllers/        Checkout, Midtrans webhook, invoice
+├── Livewire/                Storefront, cart, checkout, customer area
+├── Mail/                    Email RFQ dan order
+├── Models/                  Model domain dan relasi
+└── Providers/               App, Fortify, Filament panel
+
+config/                     Konfigurasi Laravel dan service
+ database/
+├── factories/               Model factory
+├── migrations/              Skema database
+└── seeders/                 Data awal
+
+resources/
+├── css/                     CSS frontend
+├── js/                      Entry point JavaScript
+└── views/                   Blade layout, Livewire, email, PDF
+
+routes/
+├── console.php              Scheduler dan console command
+└── web.php                  HTTP routes
+
+docs/project-overview/       Dokumentasi arsitektur dan audit project
+tests/                       Unit dan feature tests
+```
+
+## Dokumentasi Tambahan
+
+Dokumentasi teknis lebih lengkap tersedia di:
+
+- [`docs/project-overview/README.md`](docs/project-overview/README.md)
+- [`docs/project-overview/architecture.md`](docs/project-overview/architecture.md)
+- [`docs/project-overview/feature-flows.md`](docs/project-overview/feature-flows.md)
+- [`docs/project-overview/local-setup.md`](docs/project-overview/local-setup.md)
+- [`docs/project-overview/current-state.md`](docs/project-overview/current-state.md)
+
+## Catatan Keamanan
+
+- Jangan commit `.env`, API key, Midtrans key, password, atau credential SMTP.
+- Product description saat ini dirender sebagai raw HTML di detail produk. Sanitasi content sebelum deployment production.
+- Webhook Midtrans harus tetap memakai signature verification.
+- Jangan mengembalikan exception internal ke client production.
+- Hindari logging payload pembayaran penuh.
+
+## Status Project
+
+Project berada pada tahap development aktif. Fitur storefront, checkout, B2B RFQ, pembayaran, admin, owner panel, dan homepage sudah tersedia di kode. Beberapa bagian masih perlu hardening sebelum production, terutama sanitasi HTML product description, logging/error response webhook, dokumentasi deployment, dan review perubahan test yang masih dirty di worktree.
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+`composer.json` mendeklarasikan license `MIT`. File `LICENSE` terpisah belum tersedia di repository saat dokumentasi ini dibuat.
